@@ -27,6 +27,7 @@ class ScrapeOutcome:
     matches: list[MatchResult]
     source: str | None
     log: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
@@ -55,6 +56,24 @@ def make_resolver(event: Event, stage: StageConfig) -> Callable[[str], str | Non
         return by_norm[hit[0]] if hit else None
 
     return resolve
+
+
+_PLACEHOLDER = re.compile(r"^(tbd|tba|bye|-|\?|)$", re.I)
+
+
+def _resolve_pair(
+    resolve: Callable[[str], str | None], src: str, a: str, b: str, warnings: list[str] | None
+) -> tuple[str | None, str | None]:
+    """Resolve both sides; any real (non-TBD) name that does not map to a stage team becomes a warning."""
+    ra, rb = resolve(a), resolve(b)
+    if warnings is not None and (ra is None or rb is None):
+        bad = [n for n, r in ((a, ra), (b, rb)) if r is None and not _PLACEHOLDER.match(n.strip())]
+        if bad:
+            warnings.append(
+                f"{src}: unresolved team name(s) {', '.join(repr(n) for n in bad)} in {a} vs {b} – "
+                "match skipped; add an alias in event.yaml"
+            )
+    return ra, rb
 
 
 # ---------------------------------------------------------------- HLTV
@@ -117,7 +136,11 @@ def assign_rounds(rows: list[tuple[str, str, str | None]], existing: list[MatchR
 
 
 def scrape_hltv(
-    event: Event, stage: StageConfig, existing: list[MatchResult], refresh: bool = True
+    event: Event,
+    stage: StageConfig,
+    existing: list[MatchResult],
+    refresh: bool = True,
+    warnings: list[str] | None = None,
 ) -> list[MatchResult]:
     from .data.hltv import get_page
 
@@ -127,14 +150,17 @@ def scrape_hltv(
     resolve = make_resolver(event, stage)
     rows = []
     for m in parse_hltv_results(page):
-        a, b, w = resolve(m["a"]), resolve(m["b"]), resolve(m["winner"])
+        a, b = _resolve_pair(resolve, "hltv", m["a"], m["b"], warnings)
+        w = resolve(m["winner"])
         if a and b and w:
             rows.append((a, b, w))
     return assign_rounds(rows, existing)
 
 
 # ---------------------------------------------------------------- Liquipedia
-def scrape_liquipedia(event: Event, stage: StageConfig, refresh: bool = True) -> list[MatchResult]:
+def scrape_liquipedia(
+    event: Event, stage: StageConfig, refresh: bool = True, warnings: list[str] | None = None
+) -> list[MatchResult]:
     from .data.liquipedia import stage_matches
 
     if not stage.liquipedia:
@@ -143,7 +169,7 @@ def scrape_liquipedia(event: Event, stage: StageConfig, refresh: bool = True) ->
     resolve = make_resolver(event, stage)
     out = []
     for m in stage_matches(stage.liquipedia, kind, refresh=refresh, ttl_hours=0.5):
-        a, b = resolve(m.a), resolve(m.b)
+        a, b = _resolve_pair(resolve, "liquipedia", m.a, m.b, warnings)
         if not (a and b) or a == b:
             continue
         w = resolve(m.winner) if m.winner else None
@@ -194,7 +220,9 @@ def parse_dfrag(page: str, slug: str) -> list[dict]:
     return out
 
 
-def scrape_dfrag(event: Event, stage: StageConfig, refresh: bool = True) -> list[MatchResult]:
+def scrape_dfrag(
+    event: Event, stage: StageConfig, refresh: bool = True, warnings: list[str] | None = None
+) -> list[MatchResult]:
     from .data.cache import get_text
 
     if not stage.dfrag:
@@ -209,7 +237,7 @@ def scrape_dfrag(event: Event, stage: StageConfig, refresh: bool = True) -> list
     resolve = make_resolver(event, stage)
     out = []
     for m in parse_dfrag(page, stage.dfrag):
-        a, b = resolve(m["a"]), resolve(m["b"])
+        a, b = _resolve_pair(resolve, "dfrag", m["a"], m["b"], warnings)
         if not (a and b) or a == b:
             continue
         out.append(MatchResult(m["round"], a, b, resolve(m["winner"]) if m["winner"] else None))
@@ -226,35 +254,45 @@ def scrape_stage(
     """
     existing = existing or []
     log: list[str] = []
+    warns: list[str] = []
     if not stage.teams:
         return ScrapeOutcome([], None, [f"{stage.id}: teams not known yet – nothing to scrape"])
 
-    try:
-        hl = scrape_hltv(event, stage, existing, refresh)
-        log.append(f"hltv: {len(hl)} finished matches")
+    if not stage.hltv_event:
+        log.append("hltv: skipped (no hltv_event in the stage config)")
+    else:
         try:
-            lp = scrape_liquipedia(event, stage, refresh)
-            lp_round = {frozenset((m.a, m.b)): m.round for m in lp}
-            for m in hl:
-                m.round = lp_round.get(frozenset((m.a, m.b)), m.round)
-            done = {frozenset((m.a, m.b)) for m in hl}
-            pending = [m for m in lp if frozenset((m.a, m.b)) not in done and m.winner is None]
-            log.append(f"liquipedia: +{len(pending)} scheduled pairings")
-            hl += pending
+            hl = scrape_hltv(event, stage, existing, refresh, warns)
+            log.append(f"hltv: {len(hl)} finished matches")
+            try:
+                lp = scrape_liquipedia(event, stage, refresh, warns)
+                lp_round = {frozenset((m.a, m.b)): m.round for m in lp}
+                for m in hl:
+                    m.round = lp_round.get(frozenset((m.a, m.b)), m.round)
+                done = {frozenset((m.a, m.b)) for m in hl}
+                pending = [m for m in lp if frozenset((m.a, m.b)) not in done and m.winner is None]
+                log.append(f"liquipedia: +{len(pending)} scheduled pairings")
+                hl += pending
+            except Exception as e:  # noqa: BLE001
+                log.append(f"liquipedia (pairings) failed: {e}")
+            return ScrapeOutcome(hl, "hltv", log, _dedup(warns))
         except Exception as e:  # noqa: BLE001
-            log.append(f"liquipedia (pairings) failed: {e}")
-        return ScrapeOutcome(hl, "hltv", log)
-    except Exception as e:  # noqa: BLE001
-        log.append(f"hltv failed: {type(e).__name__}: {str(e)[:160]}")
+            log.append(f"hltv failed: {type(e).__name__}: {str(e)[:160]}")
+            warns.clear()
 
     for name, fn in (("liquipedia", scrape_liquipedia), ("dfrag", scrape_dfrag)):
         try:
-            ms = fn(event, stage, refresh)
+            w: list[str] = []
+            ms = fn(event, stage, refresh, w)
             log.append(f"{name}: {sum(m.winner is not None for m in ms)} finished, {len(ms)} total")
-            return ScrapeOutcome(ms, name, log)
+            return ScrapeOutcome(ms, name, log, _dedup(w))
         except Exception as e:  # noqa: BLE001
             log.append(f"{name} failed: {type(e).__name__}: {str(e)[:160]}")
     return ScrapeOutcome([], None, log)
+
+
+def _dedup(xs: list[str]) -> list[str]:
+    return list(dict.fromkeys(xs))
 
 
 # ---------------------------------------------------------------- update loop
@@ -264,6 +302,7 @@ class StageUpdate:
     source: str | None = None
     changes: list[str] = field(default_factory=list)
     log: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -276,10 +315,15 @@ class UpdateReport:
     def changed(self) -> bool:
         return any(s.changes for s in self.stages)
 
+    @property
+    def warnings(self) -> list[str]:
+        return [f"{s.stage}: {w}" for s in self.stages for w in s.warnings]
+
     def markdown(self) -> str:
         lines = [f"### cs2pickem live update – {self.reason}", ""]
         for s in self.stages:
             lines.append(f"**{s.stage}** – source: `{s.source or 'none'}`, {len(s.changes)} change(s)")
+            lines += [f"- ⚠️ **{w}**" for w in s.warnings]
             lines += [f"- {c}" for c in s.changes]
             lines += [f"  - _{x}_" for x in s.log]
         if not self.stages:
@@ -368,6 +412,7 @@ def update(
         existing = load_results(event, st)
         out = scraper(event, st, existing, refresh=refresh)
         up.source, up.log = out.source, up.log + out.log
+        up.warnings += getattr(out, "warnings", [])
         if out.matches:
             merged, changes = merge_results(existing, out.matches)
             if changes:

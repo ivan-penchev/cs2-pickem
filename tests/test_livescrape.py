@@ -134,3 +134,27 @@ def test_scraped_round1_draw_is_pinned(tmp_path):
     again = load_event(root).stage("stage1")
     assert again.round1 == new and again.teams == teams
     assert (root / "stage1.yaml").read_text().count("round1:") == 1
+
+
+def test_liquipedia_unaliased_team_warns_not_silent(event, monkeypatch):
+    from cs2pickem.data import liquipedia as lp
+    from cs2pickem.livescrape import scrape_stage
+
+    s2 = event.stage("stage2").model_copy(update={"hltv_event": None, "dfrag": None})
+    a, b = s2.teams[0], s2.teams[1]
+    fake = [lp.LpMatch(1, a, b, a), lp.LpMatch(1, "Totally Unknown Gaming", s2.teams[2], s2.teams[2])]
+    monkeypatch.setattr(lp, "stage_matches", lambda *_, **__: fake)
+    out = scrape_stage(event, s2)
+    assert [(m.a, m.b) for m in out.matches] == [(a, b)]
+    assert any("Totally Unknown Gaming" in w and "alias" in w for w in out.warnings)
+
+
+def test_update_report_surfaces_warnings(iso_event):
+    s1 = iso_event.stage("stage1")
+    a, b = s1.round1[0]
+
+    def scraper(ev, st, existing, refresh=True):
+        return ScrapeOutcome([MatchResult(1, a, b, a)], "liquipedia", [], ["liquipedia: unresolved 'X'"])
+
+    rep = update(iso_event, today=date(2026, 11, 24), scraper=scraper)
+    assert rep.warnings and "unresolved 'X'" in rep.markdown()
