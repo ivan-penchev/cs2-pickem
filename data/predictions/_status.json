@@ -1,18 +1,12 @@
 {
- "last_change": "2026-11-29 01:19 UTC",
+ "last_change": "2026-11-29 10:27 UTC",
  "last_changes": [
-  "R2 FUT vs 100 Thieves: FUT won",
-  "R2 Natus Vincere vs Astralis: Astralis won",
-  "R2 MIBR vs Imperial: MIBR won",
-  "R2 FlyQuest vs PARIVISION: FlyQuest won",
-  "R3 FUT vs Astralis: scheduled",
-  "R3 Ninjas in Pyjamas vs MIBR: scheduled",
-  "R3 Natus Vincere vs Liquid: scheduled",
-  "R3 The MongolZ vs FlyQuest: scheduled",
-  "R3 Eternal Fire vs Lynn Vision: scheduled",
-  "R3 Imperial vs PARIVISION: scheduled"
+  "R3 Ninjas in Pyjamas vs MIBR: Ninjas in Pyjamas won",
+  "R3 Natus Vincere vs Liquid: Natus Vincere won",
+  "R3 The MongolZ vs FlyQuest: The MongolZ won",
+  "R3 Eternal Fire vs Lynn Vision: Eternal Fire won"
  ],
- "last_check": "2026-11-29 01:19 UTC",
+ "last_check": "2026-11-29 10:27 UTC",
  "last_reason": "2026-11-29: stages stage2",
  "ran": true,
  "source": "liquipedia"

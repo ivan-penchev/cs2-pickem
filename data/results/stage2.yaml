@@ -55,19 +55,19 @@ matches:
 - round: 3
   a: Ninjas in Pyjamas
   b: MIBR
-  winner: null
+  winner: Ninjas in Pyjamas
 - round: 3
   a: Natus Vincere
   b: Liquid
-  winner: null
+  winner: Natus Vincere
 - round: 3
   a: The MongolZ
   b: FlyQuest
-  winner: null
+  winner: The MongolZ
 - round: 3
   a: Eternal Fire
   b: Lynn Vision
-  winner: null
+  winner: Eternal Fire
 - round: 3
   a: Imperial
   b: PARIVISION
