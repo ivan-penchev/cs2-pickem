@@ -1,13 +1,18 @@
 {
- "last_change": "2026-11-29 10:27 UTC",
+ "last_change": "2026-11-29 12:33 UTC",
  "last_changes": [
-  "R3 Ninjas in Pyjamas vs MIBR: Ninjas in Pyjamas won",
-  "R3 Natus Vincere vs Liquid: Natus Vincere won",
-  "R3 The MongolZ vs FlyQuest: The MongolZ won",
-  "R3 Eternal Fire vs Lynn Vision: Eternal Fire won"
+  "R1 Nemiga vs Ninjas in Pyjamas: Ninjas in Pyjamas won",
+  "R1 1win vs Eternal Fire: 1win won",
+  "R2 Nemiga vs Lynn Vision: Nemiga won",
+  "R2 1win vs The MongolZ: 1win won",
+  "R3 100 Thieves vs Nemiga: Nemiga won",
+  "R3 G2 vs 1win: G2 won",
+  "R3 FUT vs Astralis: FUT won",
+  "stage2 Round 1 draw published: FUT\u2013FlyQuest, The MongolZ\u2013Lynn Vision, Astralis\u2013Imperial, G2\u2013Liquid, Natus Vincere\u2013PARIVISION, MIBR\u2013100 Thieves, Nemiga\u2013Ninjas in Pyjamas, 1win\u2013Eternal Fire"
  ],
- "last_check": "2026-11-29 10:27 UTC",
+ "last_check": "2026-11-29 12:33 UTC",
  "last_reason": "2026-11-29: stages stage2",
  "ran": true,
- "source": "liquipedia"
+ "source": "hltv",
+ "warnings": []
 }
