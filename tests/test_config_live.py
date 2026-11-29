@@ -28,7 +28,12 @@ def test_event_config(event):
 def iso_event(event, tmp_path, monkeypatch):
     """Event whose results files live in tmp_path (isolated from any local data/results)."""
     stages = {
-        k: v.model_copy(update={"results_file": str(tmp_path / f"{k}.yaml")}) for k, v in event.stages.items()
+        k: v.model_copy(
+            update={"results_file": str(tmp_path / f"{k}.yaml")}
+            # stages fed by a previous one start empty, even after next-stage filled them in the live config
+            | ({"teams": [], "round1": []} if v.source else {})
+        )
+        for k, v in event.stages.items()
     }
     monkeypatch.setattr(event, "stages", stages)
     return event

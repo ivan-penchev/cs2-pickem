@@ -62,6 +62,7 @@ jobs:
     timeout-minutes: 40
     outputs:
       pushed: ${{ steps.commit.outputs.pushed }}
+      build_errors: ${{ steps.site.outputs.build_errors }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -78,7 +79,8 @@ jobs:
       - id: upd
         name: Scrape results (fail-soft)
         run: cs2pickem live update --event "$EVENT" $([ "$FORCE" = true ] && echo --force)
-      - name: Re-run predictions and rebuild site
+      - id: site
+        name: Re-run predictions and rebuild site
         if: steps.upd.outputs.changed == 'true' || env.FORCE == 'true'
         run: cs2pickem site build --event "$EVENT"
       - id: commit
@@ -141,3 +143,21 @@ jobs:
           echo "### Pages deploy" >> "$GITHUB_STEP_SUMMARY"
           echo "$r: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
           [ "$r" != "FAILED after retry" ] || { echo "::error::Pages deploy $r"; exit 1; }
+
+  # Data and pages are still committed and deployed when a stage page fails to build (the failed stage
+  # stays in the nav with an error banner), but the run is marked failed so nobody misses it.
+  health:
+    needs: [update, deploy]
+    if: always() && needs.update.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stage pages built?
+        env:
+          ERRS: ${{ needs.update.outputs.build_errors }}
+        run: |
+          if [ -n "$ERRS" ] && [ "$ERRS" != 0 ]; then
+            echo "::error::$ERRS stage page(s) failed to build – see the update job summary"
+            echo "### ❌ $ERRS stage page(s) failed to build" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "all stage pages built" >> "$GITHUB_STEP_SUMMARY"

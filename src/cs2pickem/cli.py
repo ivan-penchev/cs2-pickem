@@ -493,6 +493,13 @@ def _gh_summary(md: str) -> None:
             f.write(md)
 
 
+def _gh_annotate(level: str, msg: str) -> None:
+    import os
+
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::{level}::{msg.replace(chr(10), ' ')}")
+
+
 @live_app.command("update")
 def live_update(
     event: EventOpt = None,
@@ -518,13 +525,20 @@ def live_update(
         return
     console.print(rep.markdown())
     _gh_summary(rep.markdown())
+    for w in rep.warnings:
+        _gh_annotate("warning", w)
     if rep.ran:
         from .site.build import write_status
 
         srcs = [u.source for u in rep.stages if u.source]
         write_status(
-            srcs[-1] if srcs else None, [c for u in rep.stages for c in u.changes], rep.ran, rep.reason
+            srcs[-1] if srcs else None,
+            [c for u in rep.stages for c in u.changes],
+            rep.ran,
+            rep.reason,
+            rep.warnings,
         )
+    _gh_output("warnings", str(len(rep.warnings)))
     _gh_output("changed", "true" if rep.changed else "false")
     _gh_output("ran", "true" if rep.ran else "false")
 
@@ -545,12 +559,17 @@ def site_build(
             "--note", help="Force a history entry with this trigger text (e.g. after a model change)."
         ),
     ] = None,
+    strict: Annotated[
+        bool,
+        typer.Option("--strict", help="Exit 1 if any stage page failed to build (pages are still written)."),
+    ] = False,
 ) -> None:
     """Re-run every stage, append changed predictions to data/predictions/, and rebuild site/."""
     from datetime import date
 
     from .site.build import build
 
+    errors: dict[str, str] = {}
     idx = build(
         _event(event),
         n_sims=sims,
@@ -560,8 +579,20 @@ def site_build(
         today=date.fromisoformat(today) if today else None,
         note=note,
         log=lambda m: console.print(f"[dim]{m}[/]"),
+        errors_out=errors,
     )
     console.print(f"[green]site ready:[/] {idx}")
+    _gh_output("build_errors", str(len(errors)))
+    if errors:
+        md = "### ❌ site build: stage pages not rebuilt\n\n" + "".join(
+            f"- **{k}**: `{v}`\n" for k, v in errors.items()
+        )
+        _gh_summary(md)
+        for k, v in errors.items():
+            _gh_annotate("error", f"{k} page not rebuilt: {v}")
+        console.print(f"[red]{len(errors)} stage(s) failed to build:[/] {', '.join(errors)}")
+        if strict:
+            raise typer.Exit(1)
 
 
 # ------------------------------------------------------------------------------------------ animate

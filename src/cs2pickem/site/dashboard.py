@@ -321,6 +321,8 @@ font:700 10px var(--mono);margin-left:4px;cursor:pointer}.tab.on{color:var(--tex
 .tl-line:hover polyline{stroke-width:4;stroke-opacity:1}
 .status{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:12px;margin-top:6px}
 .status b{color:var(--text)}
+.errbox{border-color:var(--lose)!important;background:rgba(255,70,85,.07)}.errbox.warn{border-color:var(--gold)!important;
+background:rgba(245,180,0,.06)}.errbox p{margin:6px 0}.errbox ul{margin:6px 0 0 18px;padding:0}
 .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);
 margin-right:6px;animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.35}}
 </style>"""
@@ -332,9 +334,39 @@ document.querySelectorAll(`.tlv[data-g="${g}"]`).forEach(x=>x.hidden=x.dataset.k
 </script>"""
 
 
+def error_section(st: dict[str, Any], current: bool) -> str:
+    """Banner for a stage whose page could not be rebuilt (kept visible instead of silently dropped)."""
+    what = "stale page from the last successful build" if st.get("stale") else "error placeholder"
+    last = f" Last good prediction: {e(st['last_good'])} UTC." if st.get("last_good") else ""
+    return (
+        f'<section style="margin-top:22px"><div class="panel errbox"><h2>⚠ {e(st["name"])} could not be '
+        f"rebuilt{' – this is the current stage' if current else ''}</h2>"
+        f'<p>The live predictions for this stage are <b>not up to date</b>. <a href="{e(st["page"])}">'
+        f'{e(st["name"])} page</a> ({what}).{last}</p><p class="note"><code>{e(st["error"])}</code></p>'
+        "</div></section>"
+    )
+
+
+def warnings_section(status: dict) -> str:
+    ws = status.get("warnings") or []
+    if not ws:
+        return ""
+    items = "".join(f"<li>{e(w)}</li>" for w in ws[:12])
+    return (
+        '<section style="margin-top:16px"><div class="panel errbox warn"><h2>⚠ Scraper warnings'
+        f'<span class="tl">last check {e(status.get("last_check") or "–")}</span></h2><ul>{items}</ul></div></section>'
+    )
+
+
 def _cards(stages: list[dict], has_backtest: bool) -> str:
     cards = []
     for st in stages:
+        if st.get("error"):
+            cards.append(
+                f'<a class="card" href="{e(st["page"])}">⚠ {e(st["name"])} – build failed'
+                f"<small>{'stale page' if st.get('stale') else 'placeholder'} · see banner</small></a>"
+            )
+            continue
         sub = st["status"] + (" · projected teams" if st["how"] == "projected" else "")
         cards.append(
             f'<a class="card" href="{e(st["page"])}">{e(st["name"])} – Monte Carlo<small>{e(sub)}</small></a>'
@@ -352,6 +384,11 @@ def _cards(stages: list[dict], has_backtest: bool) -> str:
 
 
 def _odds_strip(st: dict) -> str:
+    if st.get("error"):
+        return (
+            f'<div class="panel errbox"><h2>⚠ {e(st["name"])}<span class="tl"><a href="{e(st["page"])}">open'
+            f'</a></span></h2><p class="note"><code>{e(st["error"])}</code></p></div>'
+        )
     cur = st["current"]
     lb = cur["metrics"][-1]["label"]
     top = sorted(cur["teams"], key=lambda t: -(_metric(cur, lb, t["name"]) or 0))[:8]
@@ -364,6 +401,22 @@ def _odds_strip(st: dict) -> str:
         f'<div class="panel"><h2>{e(st["name"])}<span class="tl">{e(lb)} · '
         f'<a href="{e(st["page"])}">open</a></span></h2><table><tbody>{rows}</tbody></table></div>'
     )
+
+
+def _nav_link(s: dict) -> str:
+    mark = "⚠ " if s.get("error") else ""
+    return f"<a href={json.dumps(s['page'])}>{mark}{e(s['name'])}</a>"
+
+
+def render_error_page(event_name: str, stage_name: str, msg: str) -> str:
+    body = (
+        f'<header><div><div class="kicker">cs2pickem</div><h1>{e(event_name)} <span>· {e(stage_name)}</span></h1>'
+        '</div><nav><a href="index.html">← Dashboard</a></nav></header>'
+        f'<section style="margin-top:22px"><div class="panel errbox"><h2>⚠ {e(stage_name)} could not be built</h2>'
+        f'<p>The simulation for this stage failed, so there is no page yet.</p><p class="note"><code>{e(msg)}</code>'
+        "</p></div></section>"
+    )
+    return page(f"{event_name} · {stage_name}", EXTRA_CSS + body, GEN)
 
 
 def render_index(event: dict, stages: list[dict], current: str, status: dict, has_backtest: bool) -> str:
@@ -380,10 +433,11 @@ def render_index(event: dict, stages: list[dict], current: str, status: dict, ha
         f'<header><div><div class="kicker">cs2pickem · live dashboard</div><h1>{e(event["name"])} '
         f'<span>· Pick\'Em predictor</span></h1><div class="sub">{e(event["dates"])} · Monte Carlo Swiss + playoffs, '
         f"VRS/HLTV/Elo ratings, map veto model</div>{st_line}</div>"
-        f"<nav>{''.join(f'<a href={json.dumps(s["page"])}>{e(s["name"])}</a>' for s in stages)}"
+        f"<nav>{''.join(_nav_link(s) for s in stages)}"
         + ('<a href="backtest.html">Backtests</a>' if has_backtest else "")
         + "</nav></header>"
-        + stage_section(cur, full=False)
+        + warnings_section(status)
+        + (error_section(cur, True) if cur.get("error") else stage_section(cur, full=False))
         + '<section style="margin-top:22px"><div class="kicker">Other stages</div>'
         f'<div class="grid" style="margin-top:10px">{"".join(_odds_strip(s) for s in others)}</div></section>'
         + f'<section style="margin-top:22px"><div class="kicker">Pages</div><div style="margin-top:10px">{_cards(stages, has_backtest)}</div></section>'

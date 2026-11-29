@@ -150,3 +150,38 @@ def test_site_build_records_baseline_once(event, tmp_path, monkeypatch):
         and (out / "stage1.html").exists()
         and (out / "stage1-history.html").exists()
     )
+
+
+def test_site_build_keeps_failed_live_stage(event, tmp_path, monkeypatch):
+    """A stage whose simulation fails stays in the nav and the index still reports it as the live stage."""
+    import cs2pickem.viz as V
+    from cs2pickem.site import build as B
+
+    monkeypatch.setattr(H, "data_dir", lambda: tmp_path / "data")
+    monkeypatch.setattr(B, "data_dir", lambda: tmp_path / "data")
+    keep = {k: event.stages[k] for k in ("stage1", "stage2")}
+    stages = {k: v.model_copy(update={"results_file": str(tmp_path / f"{k}.yaml")}) for k, v in keep.items()}
+    monkeypatch.setattr(event, "stages", stages)
+    real = V.build_payload
+
+    def flaky(ctx, st, *a, **k):
+        if st.id == "stage2":
+            raise ValueError("odd number of active teams")
+        return real(ctx, st, *a, **k)
+
+    monkeypatch.setattr(V, "build_payload", flaky)
+    out, errs = tmp_path / "site", {}
+    B.build(
+        event,
+        n_sims=500,
+        n_runs=3,
+        out_dir=out,
+        today=date(2026, 11, 29),
+        log=lambda _: None,
+        errors_out=errs,
+    )
+    assert set(errs) == {"stage2"}
+    idx = (out / "index.html").read_text()
+    assert "LIVE" in idx and "Stage 2" in idx and "could not be" in idx
+    assert 'href="stage2.html"' in idx and 'href="stage1.html"' in idx
+    assert (out / "stage2.html").exists()  # error placeholder, so the link is never dead
