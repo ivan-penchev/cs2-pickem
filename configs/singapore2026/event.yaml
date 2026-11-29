@@ -65,6 +65,8 @@ teams:
   - xKacpersky
 - name: PARIVISION
   tag: PARI
+  aliases:
+  - PARI
   hltv_id: 12467
   hltv_slug: parivision
   region: EU
@@ -221,6 +223,8 @@ teams:
   - Senzu
 - name: FlyQuest
   tag: FLY
+  aliases:
+  - FlyQuest Esports
   hltv_id: 12774
   hltv_slug: flyquest
   region: AS
@@ -232,6 +236,8 @@ teams:
   - Vexite
 - name: Chinggis Warriors
   tag: CW
+  aliases:
+  - CW
   hltv_id: 12646
   hltv_slug: chinggis-warriors
   region: AS
@@ -270,6 +276,8 @@ teams:
   - xfl0ud
 - name: Nemiga
   tag: NEM
+  aliases:
+  - Nemiga Gaming
   hltv_id: 7969
   hltv_slug: nemiga
   region: EU
@@ -294,6 +302,11 @@ teams:
   - r1nkle
 - name: 1win
   tag: 1WIN
+  aliases:
+  - 1w Team
+  - 1w
+  - 1WIN Team
+  - 1win Esports
   hltv_id: 10621
   hltv_slug: 1win
   region: EU
@@ -319,6 +332,8 @@ teams:
   - w0nderful
 - name: Astralis
   tag: AST
+  aliases:
+  - Astralis Esports
   hltv_id: 6665
   hltv_slug: astralis
   region: EU
@@ -343,6 +358,8 @@ teams:
   - Techno
 - name: MIBR
   tag: MIBR
+  aliases:
+  - Made in Brazil
   hltv_id: 9215
   hltv_slug: mibr
   region: AM
@@ -354,6 +371,8 @@ teams:
   - venomzera
 - name: MOUZ
   tag: MOUZ
+  aliases:
+  - mousesports
   hltv_id: 4494
   hltv_slug: mouz
   region: EU
@@ -378,6 +397,8 @@ teams:
   - ZywOo
 - name: FURIA
   tag: FUR
+  aliases:
+  - FURIA Esports
   hltv_id: 8297
   hltv_slug: furia
   region: AM
@@ -389,6 +410,8 @@ teams:
   - yuurih
 - name: Aurora
   tag: AUR
+  aliases:
+  - Aurora Gaming
   hltv_id: 11861
   hltv_slug: aurora
   region: EU
@@ -440,6 +463,8 @@ teams:
   - TeSeS
 - name: Legacy
   tag: LGC
+  aliases:
+  - Legacy Esports
   hltv_id: 12468
   hltv_slug: legacy
   region: AM

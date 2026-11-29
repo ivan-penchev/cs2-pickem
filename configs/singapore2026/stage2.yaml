@@ -6,6 +6,7 @@ start: 2026-11-28
 end: 2026-12-01
 liquipedia: PGL/2026/Singapore/Stage_2
 dfrag: pgl-major-singapore-2026-stage-2
+hltv_event: 9304
 wins_to_advance: 3
 losses_to_eliminate: 3
 default_bo: 1
@@ -39,3 +40,12 @@ teams:
   - Imperial
   - Lynn Vision
   - 100 Thieves
+round1:  # official draw (scraped)
+  - [FUT, FlyQuest]
+  - [The MongolZ, Lynn Vision]
+  - [Astralis, Imperial]
+  - [G2, Liquid]
+  - [Natus Vincere, PARIVISION]
+  - [MIBR, 100 Thieves]
+  - [Nemiga, Ninjas in Pyjamas]
+  - [1win, Eternal Fire]

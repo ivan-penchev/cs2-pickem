@@ -24,6 +24,14 @@ matches:
   a: MIBR
   b: 100 Thieves
   winner: 100 Thieves
+- round: 1
+  a: Nemiga
+  b: Ninjas in Pyjamas
+  winner: Ninjas in Pyjamas
+- round: 1
+  a: 1win
+  b: Eternal Fire
+  winner: 1win
 - round: 2
   a: G2
   b: Ninjas in Pyjamas
@@ -48,10 +56,18 @@ matches:
   a: FlyQuest
   b: PARIVISION
   winner: FlyQuest
+- round: 2
+  a: Nemiga
+  b: Lynn Vision
+  winner: Nemiga
+- round: 2
+  a: 1win
+  b: The MongolZ
+  winner: 1win
 - round: 3
   a: FUT
   b: Astralis
-  winner: null
+  winner: FUT
 - round: 3
   a: Ninjas in Pyjamas
   b: MIBR
@@ -72,3 +88,11 @@ matches:
   a: Imperial
   b: PARIVISION
   winner: null
+- round: 3
+  a: 100 Thieves
+  b: Nemiga
+  winner: Nemiga
+- round: 3
+  a: G2
+  b: 1win
+  winner: G2
