@@ -87,7 +87,7 @@ matches:
 - round: 3
   a: Imperial
   b: PARIVISION
-  winner: null
+  winner: PARIVISION
 - round: 3
   a: 100 Thieves
   b: Nemiga
@@ -96,3 +96,27 @@ matches:
   a: G2
   b: 1win
   winner: G2
+- round: 4
+  a: 1win
+  b: Nemiga
+  winner: null
+- round: 4
+  a: Astralis
+  b: The MongolZ
+  winner: null
+- round: 4
+  a: Ninjas in Pyjamas
+  b: Natus Vincere
+  winner: null
+- round: 4
+  a: Liquid
+  b: MIBR
+  winner: null
+- round: 4
+  a: FlyQuest
+  b: Eternal Fire
+  winner: null
+- round: 4
+  a: 100 Thieves
+  b: PARIVISION
+  winner: null
