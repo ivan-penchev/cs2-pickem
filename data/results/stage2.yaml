@@ -31,11 +31,11 @@ matches:
 - round: 2
   a: FUT
   b: 100 Thieves
-  winner: null
+  winner: FUT
 - round: 2
   a: Natus Vincere
   b: Astralis
-  winner: null
+  winner: Astralis
 - round: 2
   a: Liquid
   b: Eternal Fire
@@ -43,8 +43,32 @@ matches:
 - round: 2
   a: MIBR
   b: Imperial
-  winner: null
+  winner: MIBR
 - round: 2
   a: FlyQuest
+  b: PARIVISION
+  winner: FlyQuest
+- round: 3
+  a: FUT
+  b: Astralis
+  winner: null
+- round: 3
+  a: Ninjas in Pyjamas
+  b: MIBR
+  winner: null
+- round: 3
+  a: Natus Vincere
+  b: Liquid
+  winner: null
+- round: 3
+  a: The MongolZ
+  b: FlyQuest
+  winner: null
+- round: 3
+  a: Eternal Fire
+  b: Lynn Vision
+  winner: null
+- round: 3
+  a: Imperial
   b: PARIVISION
   winner: null
