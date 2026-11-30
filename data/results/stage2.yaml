@@ -99,7 +99,7 @@ matches:
 - round: 4
   a: 1win
   b: Nemiga
-  winner: null
+  winner: 1win
 - round: 4
   a: Astralis
   b: The MongolZ
@@ -111,11 +111,11 @@ matches:
 - round: 4
   a: Liquid
   b: MIBR
-  winner: null
+  winner: MIBR
 - round: 4
   a: FlyQuest
   b: Eternal Fire
-  winner: null
+  winner: FlyQuest
 - round: 4
   a: 100 Thieves
   b: PARIVISION
