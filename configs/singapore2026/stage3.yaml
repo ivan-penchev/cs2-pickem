@@ -21,4 +21,29 @@ source:
     - BETBOOM    # 1786
     - Falcons    # 1764
     - Legacy     # 1662
-teams: []
+teams:
+  - MOUZ
+  - Vitality
+  - FURIA
+  - Aurora
+  - Spirit
+  - BETBOOM
+  - Falcons
+  - Legacy
+  - FUT
+  - G2
+  - Ninjas in Pyjamas
+  - 1win
+  - Astralis
+  - Nemiga
+  - 100 Thieves
+  - Natus Vincere
+round1:  # official draw (scraped)
+  - [BETBOOM, Nemiga]
+  - [Falcons, 100 Thieves]
+  - [MOUZ, FUT]
+  - [Spirit, Astralis]
+  - [Vitality, G2]
+  - [Legacy, Natus Vincere]
+  - [FURIA, Ninjas in Pyjamas]
+  - [Aurora, 1win]

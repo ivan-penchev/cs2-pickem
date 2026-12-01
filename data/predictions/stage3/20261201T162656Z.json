@@ -1,0 +1,318 @@
+{
+ "schema": 1,
+ "stage": "stage3",
+ "stage_name": "Stage 3",
+ "type": "swiss",
+ "teams_from": "config",
+ "n_sims": 100000,
+ "teams": [
+  {
+   "name": "MOUZ",
+   "tag": "MOUZ",
+   "colour": "#ff4655",
+   "seed": 1
+  },
+  {
+   "name": "Vitality",
+   "tag": "VIT",
+   "colour": "#3fa9f5",
+   "seed": 2
+  },
+  {
+   "name": "FURIA",
+   "tag": "FUR",
+   "colour": "#f5b400",
+   "seed": 3
+  },
+  {
+   "name": "Aurora",
+   "tag": "AUR",
+   "colour": "#22d3a6",
+   "seed": 4
+  },
+  {
+   "name": "Spirit",
+   "tag": "SPIR",
+   "colour": "#a66bff",
+   "seed": 5
+  },
+  {
+   "name": "BETBOOM",
+   "tag": "BB",
+   "colour": "#ff8a3d",
+   "seed": 6
+  },
+  {
+   "name": "Falcons",
+   "tag": "FLCN",
+   "colour": "#4ade80",
+   "seed": 7
+  },
+  {
+   "name": "Legacy",
+   "tag": "LGC",
+   "colour": "#ec4899",
+   "seed": 8
+  },
+  {
+   "name": "FUT",
+   "tag": "FUT",
+   "colour": "#06b6d4",
+   "seed": 9
+  },
+  {
+   "name": "G2",
+   "tag": "G2",
+   "colour": "#eab308",
+   "seed": 10
+  },
+  {
+   "name": "Ninjas in Pyjamas",
+   "tag": "NIP",
+   "colour": "#8b5cf6",
+   "seed": 11
+  },
+  {
+   "name": "1win",
+   "tag": "1WIN",
+   "colour": "#f97316",
+   "seed": 12
+  },
+  {
+   "name": "Astralis",
+   "tag": "AST",
+   "colour": "#14b8a6",
+   "seed": 13
+  },
+  {
+   "name": "Nemiga",
+   "tag": "NEM",
+   "colour": "#ef4444",
+   "seed": 14
+  },
+  {
+   "name": "100 Thieves",
+   "tag": "100T",
+   "colour": "#60a5fa",
+   "seed": 15
+  },
+  {
+   "name": "Natus Vincere",
+   "tag": "NAVI",
+   "colour": "#84cc16",
+   "seed": 16
+  }
+ ],
+ "metrics": [
+  {
+   "label": "P(3-0)",
+   "colour": "#f5b400",
+   "values": [
+    0.33119,
+    0.37536,
+    0.30631,
+    0.22165,
+    0.2518,
+    0.11662,
+    0.14461,
+    0.03867,
+    0.07739,
+    0.01471,
+    0.01612,
+    0.01892,
+    0.01456,
+    0.04056,
+    0.00927,
+    0.02226
+   ]
+  },
+  {
+   "label": "P(advance)",
+   "colour": "#22d3a6",
+   "values": [
+    0.53899,
+    0.50135,
+    0.53431,
+    0.54489,
+    0.55604,
+    0.52827,
+    0.51472,
+    0.28967,
+    0.51182,
+    0.21091,
+    0.19055,
+    0.22731,
+    0.19186,
+    0.35392,
+    0.11351,
+    0.19188
+   ]
+  },
+  {
+   "label": "P(0-3)",
+   "colour": "#ff4655",
+   "values": [
+    0.01373,
+    0.00916,
+    0.0117,
+    0.02013,
+    0.01383,
+    0.03808,
+    0.03183,
+    0.12188,
+    0.06802,
+    0.22104,
+    0.24871,
+    0.21315,
+    0.26203,
+    0.13275,
+    0.36372,
+    0.23024
+   ]
+  }
+ ],
+ "picks": [
+  {
+   "group": "3-0",
+   "team": "Vitality",
+   "cats": [
+    0
+   ]
+  },
+  {
+   "group": "3-0",
+   "team": "FURIA",
+   "cats": [
+    0
+   ]
+  },
+  {
+   "group": "3-1/3-2",
+   "team": "Spirit",
+   "cats": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "3-1/3-2",
+   "team": "Aurora",
+   "cats": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "3-1/3-2",
+   "team": "MOUZ",
+   "cats": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "3-1/3-2",
+   "team": "BETBOOM",
+   "cats": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "3-1/3-2",
+   "team": "Falcons",
+   "cats": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "3-1/3-2",
+   "team": "FUT",
+   "cats": [
+    1,
+    2
+   ]
+  },
+  {
+   "group": "0-3",
+   "team": "100 Thieves",
+   "cats": [
+    5
+   ]
+  },
+  {
+   "group": "0-3",
+   "team": "Astralis",
+   "cats": [
+    5
+   ]
+  }
+ ],
+ "cats": [
+  "3-0",
+  "3-1",
+  "3-2",
+  "2-3",
+  "1-3",
+  "0-3"
+ ],
+ "threshold": 5,
+ "p_threshold": 0.49801,
+ "expected": 4.5022,
+ "n_picks": 10,
+ "known": [
+  {
+   "round": 1,
+   "a": "BETBOOM",
+   "b": "Nemiga",
+   "winner": null
+  },
+  {
+   "round": 1,
+   "a": "Falcons",
+   "b": "100 Thieves",
+   "winner": null
+  },
+  {
+   "round": 1,
+   "a": "MOUZ",
+   "b": "FUT",
+   "winner": null
+  },
+  {
+   "round": 1,
+   "a": "Spirit",
+   "b": "Astralis",
+   "winner": null
+  },
+  {
+   "round": 1,
+   "a": "Vitality",
+   "b": "G2",
+   "winner": null
+  },
+  {
+   "round": 1,
+   "a": "Legacy",
+   "b": "Natus Vincere",
+   "winner": null
+  },
+  {
+   "round": 1,
+   "a": "FURIA",
+   "b": "Ninjas in Pyjamas",
+   "winner": null
+  },
+  {
+   "round": 1,
+   "a": "Aurora",
+   "b": "1win",
+   "winner": null
+  }
+ ],
+ "source": "liquipedia",
+ "ts": "2026-12-01T16:26:56Z",
+ "baseline": true,
+ "trigger": "pre-stage baseline"
+}

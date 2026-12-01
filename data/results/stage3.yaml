@@ -1,0 +1,34 @@
+# Stage 3 results – edit by hand or use `cs2pickem result add`
+matches:
+- round: 1
+  a: BETBOOM
+  b: Nemiga
+  winner: null
+- round: 1
+  a: Falcons
+  b: 100 Thieves
+  winner: null
+- round: 1
+  a: MOUZ
+  b: FUT
+  winner: null
+- round: 1
+  a: Spirit
+  b: Astralis
+  winner: null
+- round: 1
+  a: Vitality
+  b: G2
+  winner: null
+- round: 1
+  a: Legacy
+  b: Natus Vincere
+  winner: null
+- round: 1
+  a: FURIA
+  b: Ninjas in Pyjamas
+  winner: null
+- round: 1
+  a: Aurora
+  b: 1win
+  winner: null
