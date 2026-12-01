@@ -103,11 +103,11 @@ matches:
 - round: 4
   a: Astralis
   b: The MongolZ
-  winner: null
+  winner: Astralis
 - round: 4
   a: Ninjas in Pyjamas
   b: Natus Vincere
-  winner: null
+  winner: Ninjas in Pyjamas
 - round: 4
   a: Liquid
   b: MIBR
@@ -119,4 +119,16 @@ matches:
 - round: 4
   a: 100 Thieves
   b: PARIVISION
+  winner: 100 Thieves
+- round: 5
+  a: Nemiga
+  b: MIBR
+  winner: null
+- round: 5
+  a: 100 Thieves
+  b: FlyQuest
+  winner: null
+- round: 5
+  a: The MongolZ
+  b: Natus Vincere
   winner: null

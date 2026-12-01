@@ -1,12 +1,15 @@
 {
- "last_change": "2026-11-30 11:39 UTC",
+ "last_change": "2026-12-01 02:10 UTC",
  "last_changes": [
-  "R4 Liquid vs MIBR: MIBR won",
-  "R4 1win vs Nemiga: 1win won",
-  "R4 FlyQuest vs Eternal Fire: FlyQuest won"
+  "R4 Astralis vs The MongolZ: Astralis won",
+  "R4 100 Thieves vs PARIVISION: 100 Thieves won",
+  "R4 Ninjas in Pyjamas vs Natus Vincere: Ninjas in Pyjamas won",
+  "R5 Nemiga vs MIBR: scheduled",
+  "R5 100 Thieves vs FlyQuest: scheduled",
+  "R5 The MongolZ vs Natus Vincere: scheduled"
  ],
- "last_check": "2026-11-30 11:39 UTC",
- "last_reason": "2026-11-30: stages stage2",
+ "last_check": "2026-12-01 02:10 UTC",
+ "last_reason": "2026-12-01: stages stage2, stage3",
  "ran": true,
  "source": "hltv",
  "warnings": []
