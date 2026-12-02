@@ -1,20 +1,20 @@
 {
- "last_change": "2026-12-01 16:26 UTC",
+ "last_change": "2026-12-02 16:10 UTC",
  "last_changes": [
-  "stage3 seeds set from results: MOUZ, Vitality, FURIA, Aurora, Spirit, BETBOOM, Falcons, Legacy, FUT, G2, Ninjas in Pyjamas, 1win, Astralis, Nemiga, 100 Thieves, Natus Vincere",
-  "R1 BETBOOM vs Nemiga: scheduled",
-  "R1 Falcons vs 100 Thieves: scheduled",
-  "R1 MOUZ vs FUT: scheduled",
-  "R1 Spirit vs Astralis: scheduled",
-  "R1 Vitality vs G2: scheduled",
-  "R1 Legacy vs Natus Vincere: scheduled",
-  "R1 FURIA vs Ninjas in Pyjamas: scheduled",
-  "R1 Aurora vs 1win: scheduled",
-  "stage3 Round 1 draw published: BETBOOM\u2013Nemiga, Falcons\u2013100 Thieves, MOUZ\u2013FUT, Spirit\u2013Astralis, Vitality\u2013G2, Legacy\u2013Natus Vincere, FURIA\u2013Ninjas in Pyjamas, Aurora\u20131win"
+  "R1 FURIA vs Ninjas in Pyjamas: FURIA won",
+  "R1 Aurora vs 1win: 1win won",
+  "R2 Spirit vs Nemiga: scheduled",
+  "R2 FUT vs G2: scheduled",
+  "R2 Falcons vs 1win: scheduled",
+  "R2 FURIA vs Natus Vincere: scheduled",
+  "R2 MOUZ vs 100 Thieves: scheduled",
+  "R2 BETBOOM vs Legacy: scheduled",
+  "R2 Vitality vs Astralis: scheduled",
+  "R2 Aurora vs Ninjas in Pyjamas: scheduled"
  ],
- "last_check": "2026-12-01 19:22 UTC",
- "last_reason": "2026-12-01: stages stage2, stage3",
+ "last_check": "2026-12-02 16:10 UTC",
+ "last_reason": "2026-12-02: stages stage2, stage3",
  "ran": true,
- "source": "hltv",
+ "source": "liquipedia",
  "warnings": []
 }
