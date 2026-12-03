@@ -35,32 +35,64 @@ matches:
 - round: 2
   a: Spirit
   b: Nemiga
-  winner: null
+  winner: Spirit
 - round: 2
   a: FUT
   b: G2
-  winner: null
+  winner: FUT
 - round: 2
   a: Falcons
   b: 1win
-  winner: null
+  winner: 1win
 - round: 2
   a: FURIA
   b: Natus Vincere
-  winner: null
+  winner: FURIA
 - round: 2
   a: MOUZ
   b: 100 Thieves
-  winner: null
+  winner: MOUZ
 - round: 2
   a: BETBOOM
   b: Legacy
-  winner: null
+  winner: Legacy
 - round: 2
   a: Vitality
   b: Astralis
-  winner: null
+  winner: Vitality
 - round: 2
   a: Aurora
   b: Ninjas in Pyjamas
+  winner: Ninjas in Pyjamas
+- round: 3
+  a: FUT
+  b: Spirit
+  winner: null
+- round: 3
+  a: FURIA
+  b: 1win
+  winner: null
+- round: 3
+  a: G2
+  b: Legacy
+  winner: null
+- round: 3
+  a: MOUZ
+  b: Nemiga
+  winner: null
+- round: 3
+  a: Natus Vincere
+  b: Vitality
+  winner: null
+- round: 3
+  a: Falcons
+  b: Ninjas in Pyjamas
+  winner: null
+- round: 3
+  a: Astralis
+  b: BETBOOM
+  winner: null
+- round: 3
+  a: Aurora
+  b: 100 Thieves
   winner: null
