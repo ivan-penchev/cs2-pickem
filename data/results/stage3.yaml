@@ -75,11 +75,11 @@ matches:
 - round: 3
   a: G2
   b: Legacy
-  winner: null
+  winner: G2
 - round: 3
   a: MOUZ
   b: Nemiga
-  winner: null
+  winner: MOUZ
 - round: 3
   a: Natus Vincere
   b: Vitality
@@ -87,7 +87,7 @@ matches:
 - round: 3
   a: Falcons
   b: Ninjas in Pyjamas
-  winner: null
+  winner: Ninjas in Pyjamas
 - round: 3
   a: Astralis
   b: BETBOOM

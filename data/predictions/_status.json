@@ -1,19 +1,12 @@
 {
- "last_change": "2026-12-03 18:13 UTC",
+ "last_change": "2026-12-04 09:43 UTC",
  "last_changes": [
-  "R2 Vitality vs Astralis: Vitality won",
-  "R2 Aurora vs Ninjas in Pyjamas: Ninjas in Pyjamas won",
-  "R3 FUT vs Spirit: scheduled",
-  "R3 FURIA vs 1win: scheduled",
-  "R3 G2 vs Legacy: scheduled",
-  "R3 MOUZ vs Nemiga: scheduled",
-  "R3 Natus Vincere vs Vitality: scheduled",
-  "R3 Falcons vs Ninjas in Pyjamas: scheduled",
-  "R3 Astralis vs BETBOOM: scheduled",
-  "R3 Aurora vs 100 Thieves: scheduled"
+  "R3 G2 vs Legacy: G2 won",
+  "R3 MOUZ vs Nemiga: MOUZ won",
+  "R3 Falcons vs Ninjas in Pyjamas: Ninjas in Pyjamas won"
  ],
- "last_check": "2026-12-03 18:13 UTC",
- "last_reason": "2026-12-03: stages stage3",
+ "last_check": "2026-12-04 09:43 UTC",
+ "last_reason": "2026-12-04: stages stage3",
  "ran": true,
  "source": "liquipedia",
  "warnings": []
