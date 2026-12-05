@@ -1,11 +1,14 @@
 {
- "last_change": "2026-12-05 10:46 UTC",
+ "last_change": "2026-12-05 19:16 UTC",
  "last_changes": [
-  "R4 Ninjas in Pyjamas vs Vitality: Vitality won",
-  "R4 Nemiga vs Legacy: Legacy won",
-  "R4 Natus Vincere vs BETBOOM: Natus Vincere won"
+  "R4 1win vs MOUZ: 1win won",
+  "R4 G2 vs Spirit: G2 won",
+  "R4 Aurora vs Falcons: Aurora won",
+  "R5 Ninjas in Pyjamas vs Legacy: scheduled",
+  "R5 Natus Vincere vs Aurora: scheduled",
+  "R5 MOUZ vs Spirit: scheduled"
  ],
- "last_check": "2026-12-05 10:46 UTC",
+ "last_check": "2026-12-05 19:16 UTC",
  "last_reason": "2026-12-05: stages stage3",
  "ran": true,
  "source": "liquipedia",

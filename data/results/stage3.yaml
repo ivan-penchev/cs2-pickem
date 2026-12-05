@@ -103,11 +103,11 @@ matches:
 - round: 4
   a: 1win
   b: MOUZ
-  winner: null
+  winner: 1win
 - round: 4
   a: G2
   b: Spirit
-  winner: null
+  winner: G2
 - round: 4
   a: Nemiga
   b: Legacy
@@ -119,4 +119,16 @@ matches:
 - round: 4
   a: Aurora
   b: Falcons
+  winner: Aurora
+- round: 5
+  a: Ninjas in Pyjamas
+  b: Legacy
+  winner: null
+- round: 5
+  a: Natus Vincere
+  b: Aurora
+  winner: null
+- round: 5
+  a: MOUZ
+  b: Spirit
   winner: null
