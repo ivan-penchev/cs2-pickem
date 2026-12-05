@@ -99,7 +99,7 @@ matches:
 - round: 4
   a: Ninjas in Pyjamas
   b: Vitality
-  winner: null
+  winner: Vitality
 - round: 4
   a: 1win
   b: MOUZ
@@ -111,11 +111,11 @@ matches:
 - round: 4
   a: Nemiga
   b: Legacy
-  winner: null
+  winner: Legacy
 - round: 4
   a: Natus Vincere
   b: BETBOOM
-  winner: null
+  winner: Natus Vincere
 - round: 4
   a: Aurora
   b: Falcons
