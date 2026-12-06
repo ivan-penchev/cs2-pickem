@@ -12,4 +12,12 @@ bracket: [[1, 8], [4, 5], [2, 7], [3, 6]]
 results_file: data/results/playoffs.yaml
 source:
   qualifiers_from: stage3
-teams: []
+teams:
+  - FURIA
+  - FUT
+  - G2
+  - Vitality
+  - 1win
+  - Ninjas in Pyjamas
+  - Natus Vincere
+  - Spirit

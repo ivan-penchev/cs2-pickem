@@ -123,12 +123,12 @@ matches:
 - round: 5
   a: Ninjas in Pyjamas
   b: Legacy
-  winner: null
+  winner: Ninjas in Pyjamas
 - round: 5
   a: Natus Vincere
   b: Aurora
-  winner: null
+  winner: Natus Vincere
 - round: 5
   a: MOUZ
   b: Spirit
-  winner: null
+  winner: Spirit

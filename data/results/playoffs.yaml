@@ -1,0 +1,18 @@
+# Playoffs results – edit by hand or use `cs2pickem result add`
+matches:
+- round: 1
+  a: FURIA
+  b: Spirit
+  winner: null
+- round: 1
+  a: 1win
+  b: Vitality
+  winner: null
+- round: 1
+  a: G2
+  b: Ninjas in Pyjamas
+  winner: null
+- round: 1
+  a: Natus Vincere
+  b: FUT
+  winner: null
