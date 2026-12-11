@@ -3,11 +3,11 @@ matches:
 - round: 1
   a: FURIA
   b: Spirit
-  winner: null
+  winner: FURIA
 - round: 1
   a: 1win
   b: Vitality
-  winner: null
+  winner: 1win
 - round: 1
   a: G2
   b: Ninjas in Pyjamas
@@ -19,4 +19,8 @@ matches:
 - round: 2
   a: G2
   b: Natus Vincere
+  winner: null
+- round: 2
+  a: FURIA
+  b: 1win
   winner: null
