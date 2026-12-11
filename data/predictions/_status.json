@@ -1,17 +1,12 @@
 {
- "last_change": "2026-12-06 16:45 UTC",
+ "last_change": "2026-12-11 03:33 UTC",
  "last_changes": [
-  "R5 Ninjas in Pyjamas vs Legacy: Ninjas in Pyjamas won",
-  "R5 Natus Vincere vs Aurora: Natus Vincere won",
-  "R5 MOUZ vs Spirit: Spirit won",
-  "playoffs seeds set from results: FURIA, FUT, G2, Vitality, 1win, Ninjas in Pyjamas, Natus Vincere, Spirit",
-  "R1 FURIA vs Spirit: scheduled",
-  "R1 1win vs Vitality: scheduled",
-  "R1 G2 vs Ninjas in Pyjamas: scheduled",
-  "R1 Natus Vincere vs FUT: scheduled"
+  "R1 G2 vs Ninjas in Pyjamas: G2 won",
+  "R1 Natus Vincere vs FUT: Natus Vincere won",
+  "R2 G2 vs Natus Vincere: scheduled"
  ],
- "last_check": "2026-12-10 09:42 UTC",
- "last_reason": "2026-12-10: stages playoffs",
+ "last_check": "2026-12-11 03:33 UTC",
+ "last_reason": "2026-12-11: stages playoffs",
  "ran": true,
  "source": "liquipedia",
  "warnings": []

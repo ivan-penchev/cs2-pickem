@@ -11,8 +11,12 @@ matches:
 - round: 1
   a: G2
   b: Ninjas in Pyjamas
-  winner: null
+  winner: G2
 - round: 1
   a: Natus Vincere
   b: FUT
+  winner: Natus Vincere
+- round: 2
+  a: G2
+  b: Natus Vincere
   winner: null
