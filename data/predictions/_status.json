@@ -1,12 +1,10 @@
 {
- "last_change": "2026-12-11 20:58 UTC",
+ "last_change": "2026-12-12 11:11 UTC",
  "last_changes": [
-  "R1 FURIA vs Spirit: FURIA won",
-  "R1 1win vs Vitality: 1win won",
-  "R2 FURIA vs 1win: scheduled"
+  "R2 G2 vs Natus Vincere: Natus Vincere won"
  ],
- "last_check": "2026-12-11 20:58 UTC",
- "last_reason": "2026-12-11: stages playoffs",
+ "last_check": "2026-12-12 11:11 UTC",
+ "last_reason": "2026-12-12: stages playoffs",
  "ran": true,
  "source": "liquipedia",
  "warnings": []

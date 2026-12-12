@@ -1,0 +1,215 @@
+{
+ "schema": 1,
+ "stage": "playoffs",
+ "stage_name": "Playoffs",
+ "type": "playoffs",
+ "teams_from": "config",
+ "n_sims": 100000,
+ "teams": [
+  {
+   "name": "FURIA",
+   "tag": "FUR",
+   "colour": "#ff4655",
+   "seed": 1
+  },
+  {
+   "name": "FUT",
+   "tag": "FUT",
+   "colour": "#3fa9f5",
+   "seed": 2
+  },
+  {
+   "name": "G2",
+   "tag": "G2",
+   "colour": "#f5b400",
+   "seed": 3
+  },
+  {
+   "name": "Vitality",
+   "tag": "VIT",
+   "colour": "#22d3a6",
+   "seed": 4
+  },
+  {
+   "name": "1win",
+   "tag": "1WIN",
+   "colour": "#a66bff",
+   "seed": 5
+  },
+  {
+   "name": "Ninjas in Pyjamas",
+   "tag": "NIP",
+   "colour": "#ff8a3d",
+   "seed": 6
+  },
+  {
+   "name": "Natus Vincere",
+   "tag": "NAVI",
+   "colour": "#4ade80",
+   "seed": 7
+  },
+  {
+   "name": "Spirit",
+   "tag": "SPIR",
+   "colour": "#ec4899",
+   "seed": 8
+  }
+ ],
+ "metrics": [
+  {
+   "label": "P(semis)",
+   "colour": "#3fa9f5",
+   "values": [
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "label": "P(final)",
+   "colour": "#a66bff",
+   "values": [
+    0.78051,
+    0.0,
+    0.0,
+    0.0,
+    0.21949,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "label": "P(champion)",
+   "colour": "#f5b400",
+   "values": [
+    0.67177,
+    0.0,
+    0.0,
+    0.0,
+    0.11428,
+    0.0,
+    0.21395,
+    0.0
+   ]
+  }
+ ],
+ "picks": [
+  {
+   "group": "Quarter-finals 1",
+   "team": "FURIA",
+   "cats": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "group": "Quarter-finals 2",
+   "team": "1win",
+   "cats": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "group": "Quarter-finals 3",
+   "team": "Natus Vincere",
+   "cats": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "group": "Quarter-finals 4",
+   "team": "G2",
+   "cats": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "group": "Semi-finals 1",
+   "team": "FURIA",
+   "cats": [
+    2,
+    3
+   ]
+  },
+  {
+   "group": "Semi-finals 2",
+   "team": "Natus Vincere",
+   "cats": [
+    2,
+    3
+   ]
+  },
+  {
+   "group": "Final",
+   "team": "FURIA",
+   "cats": [
+    3
+   ]
+  }
+ ],
+ "cats": [
+  "QF exit",
+  "SF exit",
+  "Runner-up",
+  "Champion"
+ ],
+ "threshold": null,
+ "p_threshold": 0.67177,
+ "expected": 6.4523,
+ "n_picks": 7,
+ "known": [
+  {
+   "round": 1,
+   "a": "FURIA",
+   "b": "Spirit",
+   "winner": "FURIA"
+  },
+  {
+   "round": 1,
+   "a": "1win",
+   "b": "Vitality",
+   "winner": "1win"
+  },
+  {
+   "round": 1,
+   "a": "G2",
+   "b": "Ninjas in Pyjamas",
+   "winner": "G2"
+  },
+  {
+   "round": 1,
+   "a": "Natus Vincere",
+   "b": "FUT",
+   "winner": "Natus Vincere"
+  },
+  {
+   "round": 2,
+   "a": "G2",
+   "b": "Natus Vincere",
+   "winner": "Natus Vincere"
+  },
+  {
+   "round": 2,
+   "a": "FURIA",
+   "b": "1win",
+   "winner": null
+  }
+ ],
+ "source": "liquipedia",
+ "ts": "2026-12-12T11:11:27Z",
+ "baseline": false,
+ "trigger": "R2: Natus Vincere beat G2"
+}
