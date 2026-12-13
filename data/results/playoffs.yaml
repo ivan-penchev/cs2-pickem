@@ -23,4 +23,8 @@ matches:
 - round: 2
   a: FURIA
   b: 1win
+  winner: FURIA
+- round: 3
+  a: FURIA
+  b: Natus Vincere
   winner: null
